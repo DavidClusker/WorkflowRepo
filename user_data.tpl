@@ -8,7 +8,7 @@ source venv/bin/activate
 
 # Clon the latest app directly onto the server
 git clone https://github.com/DavidClusker/BackendRepo.git
-cd Backendrepo/backend
+cd BackendRepo/backend
 pip install -r requirements.txt
 
 # Run Uvicorn on port 80 bound to all interfaces
