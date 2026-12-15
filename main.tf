@@ -62,7 +62,10 @@ resource "aws_instance" "server" {
   # Inject startup scripts
   user_data = templatefile("user_data.tpl", {
     app_port = var.app_port
-  }) 
+  })
+  #This tells Terraform to replace the EC2 instance when its rendered startup script changes.
+  #Without this setting, changing the startup script on an existing instance may not cause the installation commands to execute again.
+  user_data_replace_on_change = true
 
   tags = {
     Name = var.instance_name
