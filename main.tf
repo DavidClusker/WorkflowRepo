@@ -18,8 +18,13 @@ data "aws_ip_ranges" "ec2_instance_connect" {
 }
 
 # Fetch the latest Ubuntu 26.04 LTS AMI from Canonical
+#data "aws_ssm_parameter" "ubuntu_ami" {
+ # name = "/aws/service/canonical/ubuntu/server/26.04/stable/current/amd64/hvm/ebs-gp3/ami-id"
+#}
+
+# Fetch the latest Ubuntu 24.04 LTS AMI from Canonical
 data "aws_ssm_parameter" "ubuntu_ami" {
-  name = "/aws/service/canonical/ubuntu/server/26.04/stable/current/amd64/hvm/ebs-gp3/ami-id"
+  name = "/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id"
 }
 
 # Create a Security Group to allow HTTP (80) and SSH (22) traffic
