@@ -37,3 +37,9 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
 echo "SoundSpace installation completed"
+
+# Start SoundSpace
+nohup .venv/bin/uvicorn main:app \
+  --host 0.0.0.0 \
+  --port ${app_port} \
+  > /var/log/soundspace.log 2>&1 &
